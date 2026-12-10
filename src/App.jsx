@@ -254,6 +254,30 @@ export default function App() {
       ])
       org = orgs?.[0] ?? null
       prof = profs?.[0] ?? null
+
+      // Si hay una postulación reciente, la organización de la vista previa es
+      // la dueña de ese caso: así el demo permite confirmar el match de verdad.
+      const { data: recientes } = await supabase
+        .from('postulaciones')
+        .select('caso_id')
+        .order('created_at', { ascending: false })
+        .limit(1)
+      if (recientes?.[0]?.caso_id) {
+        const { data: caso } = await supabase
+          .from('casos')
+          .select('org_id')
+          .eq('id', recientes[0].caso_id)
+          .maybeSingle()
+        if (caso?.org_id) {
+          const { data: orgDuenia } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', caso.org_id)
+            .maybeSingle()
+          if (orgDuenia) org = orgDuenia
+        }
+      }
+
       if (!org || !prof) {
         avisar('No hay perfiles para la vista previa. Carga los datos primero')
         return
