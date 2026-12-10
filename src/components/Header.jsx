@@ -66,7 +66,7 @@ export default function Header({
               className="login-btn"
               onClick={sesion ? onLogout : onLogin}
             >
-              {sesion ? 'Salir' : 'Iniciar sesión'}
+              {sesion ? 'Salir' : 'Entrar'}
             </button>
             <button
               type="button"
