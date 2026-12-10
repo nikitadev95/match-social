@@ -89,7 +89,7 @@ export function useExplorar(mode) {
           if (error) throw error
           if (!cancelado) {
             setEstado({
-              items: (data ?? []).map(mapaPerfil),
+              items: (data ?? []).map(mapaPerfil).sort((a, b) => (a.id < b.id ? -1 : 1)),
               metricas: METRICAS_INICIALES,
               cargando: false,
               origen: 'supabase',
@@ -105,7 +105,7 @@ export function useExplorar(mode) {
           if (error) throw error
           if (!cancelado) {
             setEstado({
-              items: (data ?? []).map(mapaCaso),
+              items: (data ?? []).map(mapaCaso).sort((a, b) => (a.id < b.id ? -1 : 1)),
               metricas: METRICAS_INICIALES,
               cargando: false,
               origen: 'supabase',

@@ -6,6 +6,18 @@
 
 create extension if not exists pgcrypto;
 
+-- ---------------- LIMPIEZA PREVIA ----------------
+-- El proyecto es nuevo y estas tablas no tienen datos que conservar.
+-- Esto corrige restos de intentos anteriores con otra estructura.
+drop view if exists public.casos_con_equidad;
+drop table if exists public.certificados cascade;
+drop table if exists public.resenas cascade;
+drop table if exists public.matches cascade;
+drop table if exists public.prematch_preguntas cascade;
+drop table if exists public.postulaciones cascade;
+drop table if exists public.casos cascade;
+drop table if exists public.profiles cascade;
+
 -- ---------------- PROFILES ----------------
 create table if not exists public.profiles (
   id uuid primary key default gen_random_uuid(),
@@ -34,6 +46,19 @@ alter table public.profiles add column if not exists dato_contacto text;
 alter table public.profiles add column if not exists avatar_url text;
 alter table public.profiles add column if not exists nombre text;
 alter table public.profiles add column if not exists apellido text;
+alter table public.profiles add column if not exists nombre_completo text;
+alter table public.profiles add column if not exists auth_id uuid;
+alter table public.profiles add column if not exists modo text default 'colaborador';
+alter table public.profiles add column if not exists categoria_brinda text;
+alter table public.profiles add column if not exists bio text;
+alter table public.profiles add column if not exists comuna text;
+alter table public.profiles add column if not exists region text;
+alter table public.profiles add column if not exists areas_interes text[] default '{}';
+alter table public.profiles add column if not exists experiencia text;
+alter table public.profiles add column if not exists horas_mensuales integer default 10;
+alter table public.profiles add column if not exists estrellas_promedio numeric(2,1) default 0;
+alter table public.profiles add column if not exists certificados integer default 0;
+alter table public.profiles add column if not exists created_at timestamptz default now();
 
 -- ---------------- CASOS ----------------
 create table if not exists public.casos (
