@@ -18,6 +18,9 @@ Actualizado al cierre del bloque de base de datos y auth.
 12. **Privacidad**: solo el primer nombre en tarjetas y Pre-Match; nombre completo y contacto al confirmar el match.
 13. **Flujo completo verificado** en producción: postular → pregunta en vivo → Confirmar Match Único → contacto liberado → reseña → certificado con código único (`MS-0GBPRY8`) e impresión a PDF.
 14. **URL limpia**: `match-social.vercel.app` (proyecto Vercel renombrado), título y descripción de la página listos para el preview automático.
+15. **Realtime por tabla**: un canal independiente para `prematch_preguntas`, `postulaciones` y `matches`.
+16. **Una pregunta por lado**: la interfaz bloquea la segunda pregunta propia hasta que respondan.
+17. **Chequeo responsive**: 390 px sin desborde horizontal (375 = 375), 1440 px en grilla de 3 columnas, modo oscuro con contraste revisado.
 
 ## Pendiente
 
