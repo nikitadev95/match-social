@@ -64,16 +64,18 @@ export default function PreMatch({ perfil, onLogin, onNotify }) {
     const idsCasos = [...new Set((postulaciones ?? []).map((p) => p.caso_id).filter(Boolean))]
     const idsPros = [...new Set((postulaciones ?? []).map((p) => p.profesional_id).filter(Boolean))]
 
-    const [resCasos, resPros] = await Promise.all([
-      idsCasos.length
-        ? supabase.from('casos').select('*').in('id', idsCasos)
-        : Promise.resolve({ data: [] }),
-      idsPros.length
-        ? supabase.from('profiles').select('*').in('id', idsPros)
-        : Promise.resolve({ data: [] }),
-    ])
+    const resCasos = idsCasos.length
+      ? await supabase.from('casos').select('*').in('id', idsCasos)
+      : { data: [] }
 
     const mapCasos = Object.fromEntries((resCasos.data ?? []).map((c) => [c.id, c]))
+    const idsOrgs = [...new Set((resCasos.data ?? []).map((c) => c.org_id).filter(Boolean))]
+    const idsPersonas = [...new Set([...idsPros, ...idsOrgs])]
+
+    const resPros = idsPersonas.length
+      ? await supabase.from('profiles').select('*').in('id', idsPersonas)
+      : { data: [] }
+
     const mapPros = Object.fromEntries((resPros.data ?? []).map((p) => [p.id, p]))
 
     // Solo las que me involucran: soy la organización dueña del caso o soy el profesional.
