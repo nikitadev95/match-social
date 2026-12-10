@@ -95,17 +95,18 @@ export default function PreMatch({ perfil, onLogin, onNotify }) {
     cargar()
   }, [cargar])
 
-  // Realtime: preguntas, postulaciones y matches.
+  // Realtime: un canal por tabla, así una suscripción no arrastra a las otras.
   useEffect(() => {
     if (!supabase) return undefined
-    canal.current = supabase
-      .channel('prematch-social')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'prematch_preguntas' }, () => cargar())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'postulaciones' }, () => cargar())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'matches' }, () => cargar())
-      .subscribe()
+    const canales = ['prematch_preguntas', 'postulaciones', 'matches'].map((tabla) =>
+      supabase
+        .channel(`ms-${tabla}`)
+        .on('postgres_changes', { event: '*', schema: 'public', table: tabla }, () => cargar())
+        .subscribe(),
+    )
+    canal.current = canales
     return () => {
-      supabase.removeChannel(canal.current)
+      canales.forEach((c) => supabase.removeChannel(c))
     }
   }, [cargar])
 
@@ -152,6 +153,9 @@ export default function PreMatch({ perfil, onLogin, onNotify }) {
   }, [seleccion])
 
   const contactoLiberado = Boolean(match)
+  const yaPregunte = preguntas.some((q) => q.remitente_id === perfil?.id)
+  const porResponder = preguntas.some((q) => !q.respuesta && q.remitente_id !== perfil?.id)
+  const bloquearPregunta = yaPregunte && !porResponder
 
   async function enviarPregunta(e) {
     e.preventDefault()
@@ -353,23 +357,31 @@ export default function PreMatch({ perfil, onLogin, onNotify }) {
                 </div>
 
                 <form onSubmit={enviarPregunta} style={{ display: 'flex', gap: 8 }}>
-                  <input
-                    value={texto}
-                    onChange={(e) => setTexto(e.target.value)}
-                    placeholder="Escribe tu pregunta o respuesta"
-                    style={{
-                      flex: 1,
-                      border: '1px solid var(--line-strong)',
-                      borderRadius: 10,
-                      padding: '9px 11px',
-                      background: 'var(--surface-2)',
-                      color: 'var(--ink)',
-                      fontFamily: 'var(--font-body)',
-                    }}
-                  />
-                  <button type="submit" className="btn btn--primary">
-                    <Send size={14} aria-hidden="true" /> Enviar
-                  </button>
+                  {bloquearPregunta ? (
+                    <p className="field__hint" style={{ flex: 1 }}>
+                      Ya hiciste tu pregunta. Espera la respuesta de la otra parte
+                    </p>
+                  ) : (
+                    <>
+                      <input
+                        value={texto}
+                        onChange={(e) => setTexto(e.target.value)}
+                        placeholder="Escribe tu pregunta o respuesta"
+                        style={{
+                          flex: 1,
+                          border: '1px solid var(--line-strong)',
+                          borderRadius: 10,
+                          padding: '9px 11px',
+                          background: 'var(--surface-2)',
+                          color: 'var(--ink)',
+                          fontFamily: 'var(--font-body)',
+                        }}
+                      />
+                      <button type="submit" className="btn btn--primary">
+                        <Send size={14} aria-hidden="true" /> Enviar
+                      </button>
+                    </>
+                  )}
                 </form>
 
                 {preguntas.some((q) => !q.respuesta && q.remitente_id !== perfil.id) && (
