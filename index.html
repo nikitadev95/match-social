@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es" data-mode="apoyo">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Match Social — Talento que impulsa comunidades</title>
+    <meta
+      name="description"
+      content="Match Social conecta organizaciones que necesitan una mano con personas que ofrecen horas de su talento. Publica una necesidad, postula con una bolsa mensual de horas y confirma un match único."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Match Social — Talento que impulsa comunidades" />
+    <meta
+      property="og:description"
+      content="Una red de apoyo solidario, sin dinero de por medio. Organizaciones comunitarias y personas con oficio se encuentran en un match único."
+    />
+    <meta property="og:type" content="website" />
+    <script>
+      ;(function () {
+        try {
+          var theme = localStorage.getItem('ms-theme')
+          var dark = theme
+            ? theme === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) document.documentElement.classList.add('dark')
+
+          var mode = localStorage.getItem('ms-mode')
+          document.documentElement.dataset.mode =
+            mode === 'colaborador' ? 'colaborador' : 'apoyo'
+
+          var fontRaw = localStorage.getItem('ms-font')
+          if (fontRaw !== null) {
+            var font = Number(fontRaw)
+            if (Number.isInteger(font) && font >= 0 && font <= 3) {
+              document.documentElement.style.fontSize = [15, 16, 17, 18][font] + 'px'
+            }
+          }
+        } catch (error) {
+          document.documentElement.dataset.mode = 'apoyo'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
