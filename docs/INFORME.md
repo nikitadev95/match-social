@@ -16,6 +16,8 @@ Actualizado al cierre del bloque de base de datos y auth.
 10. **Publicación**: título, categoría, descripción con dictado `es-CL`, fecha límite, comuna, región y foto a `casos-media`.
 11. **Horas mensuales**: editables en Configuración y al postular o invitar.
 12. **Privacidad**: solo el primer nombre en tarjetas y Pre-Match; nombre completo y contacto al confirmar el match.
+13. **Flujo completo verificado** en producción: postular → pregunta en vivo → Confirmar Match Único → contacto liberado → reseña → certificado con código único (`MS-0GBPRY8`) e impresión a PDF.
+14. **URL limpia**: `match-social.vercel.app` (proyecto Vercel renombrado), título y descripción de la página listos para el preview automático.
 
 ## Pendiente
 
