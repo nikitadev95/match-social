@@ -1,16 +1,43 @@
-# React + Vite
+# Match Social
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> Talento que impulsa comunidades, experiencia que abre puertas.
 
-Currently, two official plugins are available:
+Red de apoyo solidario: organizaciones comunitarias publican lo que necesitan y
+personas con oficio postulan con una bolsa mensual de horas. Sin dinero de por medio.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**App:** https://match-social-eta.vercel.app
 
-## React Compiler
+## Servicios de Supabase
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Database** — perfiles, solicitudes, postulaciones, matches, reseñas y certificados.
+- **Auth** — registro e inicio de sesión con nombre, apellido y modo de uso.
+- **Storage** — bucket público `casos-media` para fotos de las solicitudes.
+- **Realtime** — preguntas del Pre-Match, postulaciones y matches en vivo.
 
-## Expanding the Oxlint configuration
+## Flujo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Perfil y solicitud
+2. Interés mutuo (Pre-Match anónimo)
+3. Preguntas cruzadas en vivo
+4. Elección única, reseña y certificado digital verificable
+
+## Correr
+
+``bash
+npm install
+npm run dev
+``
+
+Variables en `.env`: `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`.
+
+## Base de datos
+
+1. Abre Supabase → SQL Editor → Create a new snippet → pega `supabase/schema.sql` → Run.
+2. Carga los datos:
+
+``bash
+npm run seed
+``
+
+El seed crea 70 organizaciones con su solicitud y 30 colaboradores (100 registros),
+más un historial de matches que alimenta la equidad automática.
