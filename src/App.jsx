@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import Header from './components/Header'
 import Explore from './components/Explore'
@@ -142,9 +142,9 @@ export default function App() {
     }
   }, [])
 
-  function avisar(mensaje) {
+  const avisar = useCallback((mensaje) => {
     setToast(mensaje)
-  }
+  }, [])
 
   function leerSeccion() {
     if (!('speechSynthesis' in window)) {

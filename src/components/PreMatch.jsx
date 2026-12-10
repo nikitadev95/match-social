@@ -88,8 +88,8 @@ export default function PreMatch({ perfil, onLogin, onNotify }) {
     setCasos(mapCasos)
     setPersonas(mapPros)
     setCargando(false)
-    if (!seleccion && mias.length) setSeleccion(mias[0])
-  }, [perfil, onNotify, seleccion])
+    setSeleccion((prev) => prev ?? mias[0] ?? null)
+  }, [perfil, onNotify])
 
   useEffect(() => {
     cargar()
