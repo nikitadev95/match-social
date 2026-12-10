@@ -26,7 +26,6 @@ const HERO_ALT =
 const COPY = {
   apoyo: {
     tag: 'La ayuda cuando la necesites',
-    titulo: ['Un país donde faltan manos,', 'pero sobra talento'],
     sub: 'Revisa los perfiles disponibles y publica una solicitud para recibir postulaciones de personas que quieren ayudar a tu organización',
     listTitle: 'Colaboradores disponibles',
     primary: 'Invitar a colaborar',
@@ -43,7 +42,6 @@ const COPY = {
   },
   colaborador: {
     tag: 'Compromiso mensual concreto',
-    titulo: ['Talento que impulsa comunidades,', 'experiencia que abre puertas'],
     sub: 'Revisa las solicitudes de organizaciones y postula con una bolsa mensual de horas, sin prometer más de lo posible',
     listTitle: 'Solicitudes de organizaciones',
     primary: 'Postular',
@@ -229,9 +227,9 @@ export default function Explore({ mode, onPublish, onAccion, onGoHow }) {
             <Sparkles size={12} aria-hidden="true" /> {copy.tag}
           </span>
           <h1 id="hero-title">
-            {copy.titulo[0]}
+            Un país donde faltan manos,
             <br />
-            <em>{copy.titulo[1]}</em>
+            <em>pero sobra talento</em>
           </h1>
           <p className="hero__brandline">
             Match Social · Talento que impulsa comunidades, experiencia que abre puertas

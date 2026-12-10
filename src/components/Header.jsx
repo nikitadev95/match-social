@@ -75,8 +75,8 @@ export default function Header({
               title="Explorar en 1 clic (Demo)"
             >
               <Sparkles size={13} strokeWidth={2.2} aria-hidden="true" />
-              <span>{demo ? 'Cambiar vista' : 'Explorar en 1 clic'}</span>
-              <span className="demo-hint">Demo</span>
+              <span>{demo ? 'Cambiar vista' : 'Explorar'}</span>
+              <span className="demo-hint">1 clic</span>
             </button>
           </div>
         </div>
