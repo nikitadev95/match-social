@@ -206,6 +206,8 @@ export default function App() {
       .insert({
         auth_id: data.user.id,
         nombre_completo: nombreCompleto,
+        nombre,
+        apellido,
         modo: dbDesdeUi(modo),
         bio: '',
         comuna: '',

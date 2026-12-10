@@ -357,6 +357,7 @@ a { color: inherit; }
   color: var(--accent-ink); font-family: var(--font-title); font-weight: 800; font-size: 0.9rem;
   border: 1px solid var(--line);
 }
+img.avatar { object-fit: cover; }
 .profile-head h3 { font-size: 1rem; }
 .profile-head p { font-size: 0.76rem; color: var(--ink-2); }
 .areas { display: flex; flex-wrap: wrap; gap: 5px; }

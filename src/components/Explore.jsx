@@ -68,6 +68,8 @@ function iniciales(nombre) {
 }
 
 function ProfileCard({ perfil, accion }) {
+  const [sinFoto, setSinFoto] = useState(false)
+  const pila = (perfil.nombre || '').trim().split(' ')[0]
   return (
     <article className="match-card">
       <div className="match-card__top">
@@ -78,11 +80,21 @@ function ProfileCard({ perfil, accion }) {
       </div>
 
       <div className="profile-head">
-        <span className="avatar" aria-hidden="true">
-          {iniciales(perfil.nombre)}
-        </span>
+        {perfil.avatarUrl && !sinFoto ? (
+          <img
+            className="avatar"
+            src={perfil.avatarUrl}
+            alt={`Foto de ${pila}`}
+            loading="lazy"
+            onError={() => setSinFoto(true)}
+          />
+        ) : (
+          <span className="avatar" aria-hidden="true">
+            {iniciales(perfil.nombre)}
+          </span>
+        )}
         <div>
-          <h3>{perfil.nombre}</h3>
+          <h3>{pila}</h3>
           <p>
             <MapPin size={11} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-1px' }} />{' '}
             {perfil.comuna} · {perfil.horas} h al mes

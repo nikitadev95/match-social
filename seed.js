@@ -199,8 +199,13 @@ async function main() {
   }
 
   for (const [nombre, categoria, comuna, bio, horas, experiencia] of PROS) {
+    const partes = nombre.split(' ')
+    const avatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(nombre)}&background=0284C7&color=fff&size=128&bold=true`
     const { error } = await supabase.from('profiles').insert({
       nombre_completo: nombre,
+      nombre: partes[0],
+      apellido: partes.slice(1).join(' '),
+      avatar_url: avatar,
       modo: 'colaborador',
       categoria_brinda: categoria,
       bio,

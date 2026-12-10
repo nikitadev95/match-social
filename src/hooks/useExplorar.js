@@ -31,6 +31,7 @@ export function mapaPerfil(fila) {
     authId: fila.auth_id,
     modo: fila.modo,
     nombre: fila.nombre_completo ?? 'Colaborador',
+    avatarUrl: fila.avatar_url ?? null,
     categoria: normalizarCategoria(fila.categoria_brinda ?? fila.areas_interes?.[0]),
     comuna: fila.comuna ?? 'Chile',
     region: fila.region ?? '',
@@ -81,7 +82,7 @@ export function useExplorar(mode) {
           const { data, error } = await supabase
             .from('profiles')
             .select(
-              'id, nombre_completo, categoria_brinda, bio, comuna, region, areas_interes, experiencia, horas_mensuales, estrellas_promedio, certificados',
+              'id, nombre_completo, nombre, apellido, avatar_url, categoria_brinda, bio, comuna, region, areas_interes, experiencia, horas_mensuales, estrellas_promedio, certificados',
             )
             .eq('modo', 'colaborador')
             .order('created_at', { ascending: false })

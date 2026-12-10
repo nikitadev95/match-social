@@ -11,6 +11,8 @@ create table if not exists public.profiles (
   id uuid primary key default gen_random_uuid(),
   auth_id uuid unique references auth.users(id) on delete cascade,
   nombre_completo text not null,
+  nombre text,
+  apellido text,
   modo text not null default 'colaborador' check (modo in ('busco_apoyo','colaborador')),
   categoria_brinda text,
   bio text,
@@ -30,6 +32,8 @@ create table if not exists public.profiles (
 alter table public.profiles add column if not exists metodo_contacto text default 'whatsapp';
 alter table public.profiles add column if not exists dato_contacto text;
 alter table public.profiles add column if not exists avatar_url text;
+alter table public.profiles add column if not exists nombre text;
+alter table public.profiles add column if not exists apellido text;
 
 -- ---------------- CASOS ----------------
 create table if not exists public.casos (
