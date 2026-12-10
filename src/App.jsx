@@ -190,7 +190,7 @@ export default function App() {
     return null
   }
 
-  async function registrar({ nombre, apellido, email, clave, modo }) {
+  async function registrar({ nombre, apellido, email, clave, modo, comuna, region, bio, horas }) {
     if (!supabase) return 'Supabase no está configurado'
     const nombreCompleto = `${nombre} ${apellido}`.trim()
     const { data, error } = await supabase.auth.signUp({
@@ -201,27 +201,44 @@ export default function App() {
     if (error) return traducirAuth(error.message)
     if (!data.user) return 'No se pudo crear la cuenta'
 
+    let user = data.user
+    let session = data.session
+
+    // Si la confirmación de correo está activa, el registro no devuelve sesión.
+    // Entramos directo para que la persona no quede a medias.
+    if (!session) {
+      const { data: login, error: errorLogin } = await supabase.auth.signInWithPassword({
+        email,
+        password: clave,
+      })
+      if (errorLogin) return 'Cuenta creada. Ya puedes entrar con tu correo y clave'
+      user = login.user
+      session = login.session
+    }
+
     const { data: perfil, error: errorPerfil } = await supabase
       .from('profiles')
       .insert({
-        auth_id: data.user.id,
+        auth_id: user.id,
         nombre_completo: nombreCompleto,
         nombre,
         apellido,
         modo: dbDesdeUi(modo),
-        bio: '',
-        comuna: '',
-        region: '',
+        bio: bio || '',
+        comuna: comuna || '',
+        region: region || '',
         areas_interes: [],
-        horas_mensuales: modo === 'colaborador' ? 8 : null,
+        horas_mensuales: modo === 'colaborador' ? Number(horas) || 8 : null,
+        metodo_contacto: 'correo',
+        dato_contacto: email,
       })
       .select()
       .single()
 
     if (errorPerfil) return errorPerfil.message
 
-    if (data.session) {
-      setUsuario({ perfil, email: data.user.email })
+    if (session) {
+      setUsuario({ perfil, email: user.email })
       setMode(uiDesdeDb(perfil.modo))
       setDemo(false)
       setLoginAbierto(false)

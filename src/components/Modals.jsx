@@ -51,6 +51,10 @@ export function LoginModal({ open, onClose, onLogin, onRegister, onDemo }) {
     email: '',
     clave: '',
     modo: 'busco_apoyo',
+    comuna: '',
+    region: 'Metropolitana',
+    bio: '',
+    horas: 8,
   })
 
   function set(campo, valor) {
@@ -115,6 +119,50 @@ export function LoginModal({ open, onClose, onLogin, onRegister, onDemo }) {
                 <option value="colaborador">Colaborador — ofrezco mi talento</option>
               </select>
             </label>
+
+            <div className="form-grid form-grid--2">
+              <label className="field">
+                <span>Comuna</span>
+                <input
+                  value={form.comuna}
+                  onChange={(e) => set('comuna', e.target.value)}
+                  placeholder="Talca"
+                />
+              </label>
+              <label className="field">
+                <span>Región</span>
+                <select value={form.region} onChange={(e) => set('region', e.target.value)}>
+                  {REGIONES.map((r) => (
+                    <option key={r} value={r}>
+                      {r}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <label className="field">
+              <span>Cuéntanos brevemente quién eres</span>
+              <textarea
+                value={form.bio}
+                onChange={(e) => set('bio', e.target.value)}
+                placeholder="Organización, oficio o experiencia. La experiencia es opcional"
+              />
+            </label>
+
+            {form.modo === 'colaborador' && (
+              <label className="field">
+                <span>Horas que puedes compartir al mes</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={40}
+                  value={form.horas}
+                  onChange={(e) => set('horas', e.target.value)}
+                />
+                <span className="field__hint">Compromisos cortos y reales funcionan mejor</span>
+              </label>
+            )}
           </>
         )}
 

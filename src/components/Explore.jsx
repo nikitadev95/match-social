@@ -19,9 +19,9 @@ import { FILTROS } from '../data'
 import { useExplorar } from '../hooks/useExplorar'
 
 const HERO_IMG =
-  'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80'
+  'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80'
 const HERO_ALT =
-  'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=80'
+  'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80'
 
 const COPY = {
   apoyo: {
@@ -260,7 +260,7 @@ export default function Explore({ mode, onPublish, onAccion, onGoHow }) {
           <figure className="hero__media">
             <img
               src={imgError ? HERO_ALT : HERO_IMG}
-              alt="Vecinas y vecinos trabajando juntos por su comunidad"
+              alt="Equipo joven latinoamericano trabajando junto por su comunidad"
               loading="eager"
               onError={() => setImgError(true)}
             />
