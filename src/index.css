@@ -507,6 +507,7 @@ img.avatar { object-fit: cover; }
   width: 28px; height: 28px; display: grid; place-items: center; flex: none;
 }
 .modal > *:not(.modal__head) { padding-left: 22px; padding-right: 22px; }
+.modal__head + * { padding-top: 18px; }
 .modal__actions {
   display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px;
   padding-bottom: 20px; flex-wrap: wrap;
