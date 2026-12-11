@@ -264,15 +264,24 @@ export default function App() {
     let prof = null
     let org = null
 
-    // La vista previa sigue a la última postulación: así la organización y la
-    // persona colaboradora son exactamente las dos partes de la misma
-    // conversación, y el demo nunca muestra una bandeja vacía.
-    const { data: recientes } = await supabase
+    // La vista previa sigue a la última postulación abierta: así la
+    // organización y la persona colaboradora son las dos partes de la misma
+    // conversación, y el demo nunca muestra una bandeja vacía ni un caso cerrado.
+    const { data: abiertas } = await supabase
       .from('postulaciones')
       .select('caso_id, profesional_id')
+      .in('estado', ['pendiente', 'en_prematch'])
       .order('created_at', { ascending: false })
       .limit(1)
-    const ultima = recientes?.[0] ?? null
+    let ultima = abiertas?.[0] ?? null
+    if (!ultima) {
+      const { data: todas } = await supabase
+        .from('postulaciones')
+        .select('caso_id, profesional_id')
+        .order('created_at', { ascending: false })
+        .limit(1)
+      ultima = todas?.[0] ?? null
+    }
 
     if (ultima?.profesional_id) {
       const { data } = await supabase
