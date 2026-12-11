@@ -281,6 +281,11 @@ export default function Explore({ mode, onPublish, onAccion, onGoHow }) {
           <span className="results-count" aria-live="polite">
             {lista.length} {lista.length === 1 ? 'resultado' : 'resultados'}
           </span>
+          {copy.publish && (
+            <button type="button" className="btn btn--primary" onClick={onPublish}>
+              <Plus size={14} aria-hidden="true" /> Publicar necesidad
+            </button>
+          )}
         </div>
 
         <div className="filters" role="group" aria-label="Filtrar por categoría">
