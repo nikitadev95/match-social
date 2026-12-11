@@ -62,6 +62,7 @@ export default function App() {
   const [publicarAbierto, setPublicarAbierto] = useState(false)
   const [accion, setAccion] = useState(null)
   const [leyendo, setLeyendo] = useState(false)
+  const [cargandoDemo, setCargandoDemo] = useState(false)
   const [toast, setToast] = useState(null)
   const mainRef = useRef(null)
 
@@ -256,10 +257,9 @@ export default function App() {
   }
 
   async function activarDemo() {
-    if (!supabase) {
-      avisar('Supabase no está configurado')
-      return
-    }
+    if (!supabase || cargandoDemo) return
+    setCargandoDemo(true)
+    avisar('Preparando la vista previa')
     const siguiente = mode === 'apoyo' ? 'colaborador' : 'apoyo'
     let prof = demoPerfiles.colaborador
     let org = demoPerfiles.apoyo
@@ -308,6 +308,7 @@ export default function App() {
     }
 
     if (!org || !prof) {
+      setCargandoDemo(false)
       avisar('No hay perfiles para la vista previa. Carga los datos primero')
       return
     }
@@ -321,6 +322,7 @@ export default function App() {
     setLoginAbierto(false)
     setPublicarAbierto(false)
     setAccion(null)
+    setCargandoDemo(false)
     avisar(`Vista previa: ${siguiente === 'apoyo' ? 'Busco Apoyo' : 'Colaborador'}`)
   }
 
@@ -330,6 +332,8 @@ export default function App() {
   }
 
   async function cambiarModo(nuevoModo) {
+    // Mientras la vista previa se prepara, cambiar de modo la dejaría a medias.
+    if (cargandoDemo) return
     setMode(nuevoModo)
     if (usuario && !demo && supabase) {
       const { error } = await supabase
