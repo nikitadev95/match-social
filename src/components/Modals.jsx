@@ -78,7 +78,7 @@ export function LoginModal({ open, onClose, onLogin, onRegister, onDemo }) {
       open={open}
       onClose={onClose}
       title="Entrar a Match Social"
-      subtitle="Crea tu cuenta o explora con un perfil real en un clic"
+      subtitle="Con cuenta se guarda el avance. Sin cuenta, también se puede mirar"
     >
       <div className="tabs">
         <button type="button" aria-pressed={tab === 'entrar'} onClick={() => setTab('entrar')}>
@@ -142,11 +142,11 @@ export function LoginModal({ open, onClose, onLogin, onRegister, onDemo }) {
             </div>
 
             <label className="field">
-              <span>Cuéntanos brevemente quién eres</span>
+              <span>Quién es y qué hace</span>
               <textarea
                 value={form.bio}
                 onChange={(e) => set('bio', e.target.value)}
-                placeholder="Organización, oficio o experiencia. La experiencia es opcional"
+                placeholder="Junta de vecinos de Talca, o contadora con quince años de oficio"
               />
             </label>
 
@@ -173,7 +173,7 @@ export function LoginModal({ open, onClose, onLogin, onRegister, onDemo }) {
             required
             value={form.email}
             onChange={(e) => set('email', e.target.value)}
-            placeholder="tucorreo@ejemplo.cl"
+            placeholder="correo@dominio.cl"
             autoComplete="email"
           />
         </label>
@@ -199,10 +199,10 @@ export function LoginModal({ open, onClose, onLogin, onRegister, onDemo }) {
 
       <div style={{ marginTop: 14, borderTop: '1px solid var(--line)', paddingTop: 14 }}>
         <button type="button" className="btn btn--soft btn--block" onClick={onDemo}>
-          <Sparkles size={14} aria-hidden="true" /> Explorar en 1 clic (Demo)
+          <Sparkles size={14} aria-hidden="true" /> Mirar sin crear cuenta
         </button>
         <p className="field__hint" style={{ marginTop: 6, textAlign: 'center' }}>
-          Alterna entre los dos modos sin crear cuenta
+          Se puede cambiar entre Busco Apoyo y Colaborador en cualquier momento
         </p>
       </div>
     </Modal>
@@ -231,7 +231,7 @@ export function PublishModal({ open, onClose, onSubmit }) {
   function dictar() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition
     if (!SR) {
-      setError('Este navegador no permite dictado por voz. Puedes escribir la descripción')
+      setError('Este navegador no permite dictado por voz. La descripción se puede escribir a mano')
       return
     }
     if (dictando) {
@@ -274,12 +274,12 @@ export function PublishModal({ open, onClose, onSubmit }) {
       open={open}
       onClose={onClose}
       title="Publicar una solicitud de apoyo"
-      subtitle="Describe lo que necesitas. No hace falta estimar horas técnicas"
+      subtitle="Basta con contar lo que falta, en palabras simples. No hay que calcular horas técnicas"
       wide
     >
       <form className="form-grid" onSubmit={submit}>
         <label className="field">
-          <span>Título de la necesidad</span>
+          <span>Qué se necesita, en una línea</span>
           <input
             required
             minLength={6}
@@ -301,7 +301,7 @@ export function PublishModal({ open, onClose, onSubmit }) {
             </select>
           </label>
           <label className="field">
-            <span>Fecha límite ideal</span>
+            <span>Para cuándo se necesita</span>
             <input
               type="date"
               value={form.fechaLimite}
@@ -311,13 +311,13 @@ export function PublishModal({ open, onClose, onSubmit }) {
         </div>
 
         <label className="field">
-          <span>Descripción</span>
+          <span>Qué pasa y para qué sirve la ayuda</span>
           <textarea
             required
             minLength={18}
             value={form.descripcion}
             onChange={(e) => set('descripcion', e.target.value)}
-            placeholder="Cuenta con tus palabras qué necesita tu organización y para qué"
+            placeholder="La sede se llueve cada invierno. Se necesita orientación para reparar la techumbre antes de las lluvias"
           />
         </label>
 
@@ -398,8 +398,8 @@ export function ActionModal({ abierto, tipo, item, perfil, onClose, onConfirm })
       title={tipo === 'invitar' ? 'Invitar a colaborar' : 'Postular a esta solicitud'}
       subtitle={
         tipo === 'invitar'
-          ? `Invita a ${item?.nombre ?? 'esta persona'} a tu solicitud`
-          : `Postula a ${item?.org ?? 'la organización'} con una bolsa mensual de horas`
+          ? `Una invitación directa a ${item?.nombre ?? 'esta persona'}, con las horas acordadas`
+          : `Horas al mes para ${item?.org ?? 'la organización'}, sin comprometer el año completo`
       }
     >
       <form className="form-grid" onSubmit={submit}>

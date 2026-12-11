@@ -23,7 +23,6 @@ function leerTema() {
   if (typeof document === 'undefined') return 'light'
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
-
 function leerTamano() {
   try {
     const guardado = localStorage.getItem('ms-font')
@@ -261,19 +260,23 @@ export default function App() {
       avisar('Supabase no está configurado')
       return
     }
-    let org = demoPerfiles.apoyo
+    const siguiente = mode === 'apoyo' ? 'colaborador' : 'apoyo'
     let prof = demoPerfiles.colaborador
+    let org = demoPerfiles.apoyo
 
-    if (!org || !prof) {
-      const [{ data: orgs }, { data: profs }] = await Promise.all([
-        supabase.from('profiles').select('*').eq('modo', 'busco_apoyo').limit(1),
-        supabase.from('profiles').select('*').eq('modo', 'colaborador').limit(1),
-      ])
-      org = orgs?.[0] ?? null
-      prof = profs?.[0] ?? null
+    if (!prof) {
+      const { data } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('modo', 'colaborador')
+        .limit(1)
+      prof = data?.[0] ?? null
+    }
 
-      // Si hay una postulación reciente, la organización de la vista previa es
-      // la dueña de ese caso: así el demo permite confirmar el match de verdad.
+    // La organización se refresca cada vez que entramos a Busco Apoyo:
+    // así toma la última postulación recibida y el demo nunca queda desfasado.
+    if (!org || siguiente === 'apoyo') {
+      org = null
       const { data: recientes } = await supabase
         .from('postulaciones')
         .select('caso_id')
@@ -286,23 +289,30 @@ export default function App() {
           .eq('id', recientes[0].caso_id)
           .maybeSingle()
         if (caso?.org_id) {
-          const { data: orgDuenia } = await supabase
+          const { data: duenia } = await supabase
             .from('profiles')
             .select('*')
             .eq('id', caso.org_id)
             .maybeSingle()
-          if (orgDuenia) org = orgDuenia
+          org = duenia ?? null
         }
       }
-
-      if (!org || !prof) {
-        avisar('No hay perfiles para la vista previa. Carga los datos primero')
-        return
+      if (!org) {
+        const { data } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('modo', 'busco_apoyo')
+          .limit(1)
+        org = data?.[0] ?? null
       }
-      setDemoPerfiles({ apoyo: org, colaborador: prof })
     }
 
-    const siguiente = mode === 'apoyo' ? 'colaborador' : 'apoyo'
+    if (!org || !prof) {
+      avisar('No hay perfiles para la vista previa. Carga los datos primero')
+      return
+    }
+
+    setDemoPerfiles({ apoyo: org, colaborador: prof })
     setDemo(true)
     setMode(siguiente)
     setView('explorar')

@@ -25,35 +25,35 @@ const HERO_ALT =
 
 const COPY = {
   apoyo: {
-    tag: 'La ayuda cuando la necesites',
-    sub: 'Revisa los perfiles disponibles y publica una solicitud para recibir postulaciones de personas que quieren ayudar a tu organización',
-    listTitle: 'Colaboradores disponibles',
+    tag: 'Manos con oficio, dispuestas a ayudar',
+    sub: 'Personas con oficio disponibles en su comuna. Si ninguna calza, se cuenta la necesidad en dos minutos y las postulaciones llegan solas.',
+    listTitle: 'Personas disponibles para ayudar',
     primary: 'Invitar a colaborar',
     publish: 'Publicar solicitud de apoyo',
-    asideLabel: '¿Necesitas una mano?',
+    asideLabel: 'Pedir una mano toma dos minutos',
     asideText:
-      'Publica la necesidad de tu organización y recibe postulaciones de personas disponibles para aportar horas de su talento',
-    asideCta: 'Publicar solicitud',
+      'Se describe lo que falta, en palabras simples, y llegan postulaciones de personas con oficio. La organización elige a quién invitar, sin costo y sin papeles.',
+    asideCta: 'Publicar la necesidad',
     pills: [
-      { Icono: ShieldCheck, label: 'Experiencia opcional' },
-      { Icono: Clock3, label: 'Bolsa mensual de horas' },
-      { Icono: Lock, label: 'Contacto protegido' },
+      { Icono: ShieldCheck, label: 'Sin costo ni trámites' },
+      { Icono: Clock3, label: 'Se acuerdan las horas' },
+      { Icono: Lock, label: 'Contacto a resguardo' },
     ],
   },
   colaborador: {
-    tag: 'Compromiso mensual concreto',
-    sub: 'Revisa las solicitudes de organizaciones y postula con una bolsa mensual de horas, sin prometer más de lo posible',
-    listTitle: 'Solicitudes de organizaciones',
+    tag: 'Horas que cambian algo concreto',
+    sub: 'Solicitudes de organizaciones reales. Se elige una, se ofrecen las horas que caben en el mes y se conversa antes de comprometerse.',
+    listTitle: 'Organizaciones que piden una mano',
     primary: 'Postular',
     publish: null,
-    asideLabel: 'Cómo postular',
+    asideLabel: 'Postular toma cinco minutos',
     asideText:
-      'Elige una solicitud, postula con una bolsa mensual de horas y conversa antes de confirmar el match único',
+      'Se elige una solicitud que se sienta propia, se ofrecen las horas del mes y se conversa antes de confirmar. Nunca se promete más de lo que se puede cumplir.',
     asideCta: 'Ver los cuatro pasos',
     pills: [
-      { Icono: Heart, label: 'Causas reales' },
-      { Icono: Clock3, label: 'Compromisos cortos' },
-      { Icono: FileCheck2, label: 'Certificado digital' },
+      { Icono: Heart, label: 'Causas cerca de casa' },
+      { Icono: Clock3, label: 'Pocas horas al mes' },
+      { Icono: FileCheck2, label: 'Certificado para el CV' },
     ],
   },
 }
@@ -378,18 +378,18 @@ function Impacto() {
     <section className="impacto" aria-label="Impacto en vivo">
       <div className="impacto__item">
         <strong>{metricas.horas}</strong>
-        <span>horas solidarias comprometidas al mes</span>
+        <span>horas de oficio comprometidas cada mes</span>
       </div>
       <div className="impacto__item">
         <strong>{metricas.organizaciones}</strong>
-        <span>organizaciones que ya recibieron apoyo</span>
+        <span>organizaciones que ya recibieron una mano</span>
       </div>
       <div className="impacto__item">
         <strong>{metricas.colaboradores}</strong>
-        <span>personas con talento disponibles</span>
+        <span>personas dispuestas a dar horas de su talento</span>
       </div>
       <p className="impacto__nota">
-        Cifras calculadas en vivo desde la base de datos · 12 regiones conectadas
+        Cifras que se actualizan solas · 12 regiones conectadas, de Arica a Magallanes
       </p>
     </section>
   )

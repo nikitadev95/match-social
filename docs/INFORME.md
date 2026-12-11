@@ -21,6 +21,10 @@ Actualizado al cierre del bloque de base de datos y auth.
 15. **Realtime por tabla**: un canal independiente para `prematch_preguntas`, `postulaciones` y `matches`.
 16. **Una pregunta por lado**: la interfaz bloquea la segunda pregunta propia hasta que respondan.
 17. **Chequeo responsive**: 390 px sin desborde horizontal (375 = 375), 1440 px en grilla de 3 columnas, modo oscuro con contraste revisado.
+18. **Tema claro por defecto**: el fondo nace blanco; el modo negro se activa con el botón y se recuerda en el navegador.
+19. **Registro completo**: nombre, apellido, comuna, región, descripción y horas mensuales para colaboradores. Con inicio de sesión automático tras crear la cuenta.
+20. **Portada corregida**: equipo joven latinoamericano colaborando, sin imágenes de pobreza ni niños.
+21. **Los cuatro servicios de Supabase verificados en producción**: Database (lectura con equidad), Auth (registro y login), Storage (subida y URL pública) y Realtime (evento recibido).
 
 ## Pendiente
 
