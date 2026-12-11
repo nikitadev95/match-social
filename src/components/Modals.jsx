@@ -413,7 +413,7 @@ export function ActionModal({ abierto, tipo, item, perfil, onClose, onConfirm })
         </div>
 
         <label className="field">
-          <span>Horas mensuales que puedes comprometer</span>
+          <span>Horas que se ofrecen cada mes</span>
           <input
             type="number"
             min={1}
@@ -422,7 +422,7 @@ export function ActionModal({ abierto, tipo, item, perfil, onClose, onConfirm })
             value={horas}
             onChange={(e) => setHoras(e.target.value)}
           />
-          <span className="field__hint">Compromisos cortos y reales funcionan mejor que promesas anuales</span>
+          <span className="field__hint">Cuatro horas que se cumplen valen más que veinte que quedan en el papel</span>
         </label>
 
         {error && <p className="form-error">{error}</p>}

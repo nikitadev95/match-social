@@ -294,20 +294,6 @@ export default function Explore({ mode, onPublish, onAccion, onGoHow }) {
           ))}
         </div>
 
-        <div className="hero__aside" style={{ marginBottom: 18 }}>
-          <p className="hero__aside-label">{copy.asideLabel}</p>
-          <p className="hero__aside-text">{copy.asideText}</p>
-          {copy.publish ? (
-            <button type="button" className="btn btn--primary" onClick={onPublish}>
-              <Plus size={15} aria-hidden="true" /> {copy.asideCta}
-            </button>
-          ) : (
-            <button type="button" className="btn btn--soft" onClick={onGoHow}>
-              {copy.asideCta} <ArrowRight size={14} aria-hidden="true" />
-            </button>
-          )}
-        </div>
-
         {origen === 'demo' && error && (
           <p className="source-note">
             Mostrando datos de referencia mientras se conecta la base de datos
@@ -357,6 +343,20 @@ export default function Explore({ mode, onPublish, onAccion, onGoHow }) {
               <CaseCard key={item.id} caso={item} accion={accion} />
             )
           })}
+        </div>
+
+        <div className="hero__aside" style={{ marginTop: 18 }}>
+          <p className="hero__aside-label">{copy.asideLabel}</p>
+          <p className="hero__aside-text">{copy.asideText}</p>
+          {copy.publish ? (
+            <button type="button" className="btn btn--primary" onClick={onPublish}>
+              <Plus size={15} aria-hidden="true" /> {copy.asideCta}
+            </button>
+          ) : (
+            <button type="button" className="btn btn--soft" onClick={onGoHow}>
+              {copy.asideCta} <ArrowRight size={14} aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         <Impacto />
