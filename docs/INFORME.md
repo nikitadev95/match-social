@@ -25,6 +25,7 @@ Actualizado al cierre del bloque de base de datos y auth.
 19. **Registro completo**: nombre, apellido, comuna, región, descripción y horas mensuales para colaboradores. Con inicio de sesión automático tras crear la cuenta.
 20. **Portada corregida**: equipo joven latinoamericano colaborando, sin imágenes de pobreza ni niños.
 21. **Los cuatro servicios de Supabase verificados en producción**: Database (lectura con equidad), Auth (registro y login), Storage (subida y URL pública) y Realtime (evento recibido).
+22. **Rediseño editorial**: esquinas rectas, bordes de 1 px, grillas tipo tabla, etiquetas en monoespaciada mayúscula, cero sombras difusas y cero degradados. Se mantienen Plus Jakarta Sans en títulos y Atkinson Hyperlegible en texto (alta legibilidad para dislexia). Celeste y naranja como acentos planos.
 
 ## Pendiente
 
