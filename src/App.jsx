@@ -316,6 +316,11 @@ export default function App() {
     setDemo(true)
     setMode(siguiente)
     setView('explorar')
+    // Cerrar cualquier ventana abierta: si no, la vista previa queda detrás
+    // del modal y parece que la app se trabó.
+    setLoginAbierto(false)
+    setPublicarAbierto(false)
+    setAccion(null)
     avisar(`Vista previa: ${siguiente === 'apoyo' ? 'Busco Apoyo' : 'Colaborador'}`)
   }
 

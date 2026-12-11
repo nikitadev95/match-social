@@ -7,8 +7,6 @@ import {
   Settings,
   Sparkles,
   Sun,
-  Volume2,
-  VolumeX,
   HeartHandshake,
 } from 'lucide-react'
 
@@ -150,20 +148,6 @@ export default function Header({
                 title="Aumentar tamaño de letra"
               >
                 A+
-              </button>
-              <button
-                type="button"
-                className="icon-btn"
-                onClick={onReadAloud}
-                aria-label={leyendo ? 'Detener lectura en voz alta' : 'Leer sección en voz alta'}
-                aria-pressed={leyendo}
-                title={leyendo ? 'Detener lectura' : 'Leer sección en voz alta'}
-              >
-                {leyendo ? (
-                  <VolumeX size={16} strokeWidth={2} aria-hidden="true" />
-                ) : (
-                  <Volume2 size={16} strokeWidth={2} aria-hidden="true" />
-                )}
               </button>
               <button
                 type="button"

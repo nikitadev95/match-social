@@ -24,6 +24,7 @@
   --line: #e2ded4;
   --line-strong: #12100e;
   --line-soft: rgba(18, 16, 14, 0.14);
+  --dots: rgba(18, 16, 14, 0.055);
 
   --radius: 0px;
   --radius-sm: 0px;
@@ -51,6 +52,7 @@ html.dark {
   --line: #2a2622;
   --line-strong: #f5f2ec;
   --line-soft: rgba(245, 242, 236, 0.16);
+  --dots: rgba(245, 242, 236, 0.07);
   --accent-soft: #0d2b3d;
   --accent-ink: #9bd7f5;
   color-scheme: dark;
@@ -73,7 +75,12 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--dots) 1px, transparent 0),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 5%, transparent), transparent 320px);
+  background-size: 22px 22px, 100% 100%;
+  background-attachment: fixed, scroll;
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
