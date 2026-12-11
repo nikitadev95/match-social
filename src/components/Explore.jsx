@@ -105,11 +105,14 @@ function ProfileCard({ perfil, accion }) {
       <p className="match-card__desc">{perfil.bio}</p>
 
       <div className="areas">
-        {(perfil.areas ?? []).slice(0, 3).map((a) => (
-          <span className="area" key={a}>
-            {a}
-          </span>
-        ))}
+        {(perfil.areas ?? [])
+          .filter((a) => a !== perfil.categoria)
+          .slice(0, 3)
+          .map((a) => (
+            <span className="area" key={a}>
+              {a}
+            </span>
+          ))}
       </div>
 
       {perfil.estrellas > 0 && (
