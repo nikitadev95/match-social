@@ -261,8 +261,43 @@ export default function App() {
     setCargandoDemo(true)
     avisar('Preparando la vista previa')
     const siguiente = mode === 'apoyo' ? 'colaborador' : 'apoyo'
-    let prof = demoPerfiles.colaborador
-    let org = demoPerfiles.apoyo
+    let prof = null
+    let org = null
+
+    // La vista previa sigue a la última postulación: así la organización y la
+    // persona colaboradora son exactamente las dos partes de la misma
+    // conversación, y el demo nunca muestra una bandeja vacía.
+    const { data: recientes } = await supabase
+      .from('postulaciones')
+      .select('caso_id, profesional_id')
+      .order('created_at', { ascending: false })
+      .limit(1)
+    const ultima = recientes?.[0] ?? null
+
+    if (ultima?.profesional_id) {
+      const { data } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', ultima.profesional_id)
+        .maybeSingle()
+      prof = data ?? null
+    }
+
+    if (ultima?.caso_id) {
+      const { data: caso } = await supabase
+        .from('casos')
+        .select('org_id')
+        .eq('id', ultima.caso_id)
+        .maybeSingle()
+      if (caso?.org_id) {
+        const { data: duenia } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', caso.org_id)
+          .maybeSingle()
+        org = duenia ?? null
+      }
+    }
 
     if (!prof) {
       const { data } = await supabase
@@ -272,39 +307,13 @@ export default function App() {
         .limit(1)
       prof = data?.[0] ?? null
     }
-
-    // La organización se refresca cada vez que entramos a Busco Apoyo:
-    // así toma la última postulación recibida y el demo nunca queda desfasado.
-    if (!org || siguiente === 'apoyo') {
-      org = null
-      const { data: recientes } = await supabase
-        .from('postulaciones')
-        .select('caso_id')
-        .order('created_at', { ascending: false })
+    if (!org) {
+      const { data } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('modo', 'busco_apoyo')
         .limit(1)
-      if (recientes?.[0]?.caso_id) {
-        const { data: caso } = await supabase
-          .from('casos')
-          .select('org_id')
-          .eq('id', recientes[0].caso_id)
-          .maybeSingle()
-        if (caso?.org_id) {
-          const { data: duenia } = await supabase
-            .from('profiles')
-            .select('*')
-            .eq('id', caso.org_id)
-            .maybeSingle()
-          org = duenia ?? null
-        }
-      }
-      if (!org) {
-        const { data } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('modo', 'busco_apoyo')
-          .limit(1)
-        org = data?.[0] ?? null
-      }
+      org = data?.[0] ?? null
     }
 
     if (!org || !prof) {
