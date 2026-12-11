@@ -82,7 +82,12 @@ En esta etapa, con colaboradores solidarios del área informática. Más adelant
 
 ## Para después
 
+- **Lectura en voz alta: pausada.** El botón se retiró de la barra para no ofrecer algo que no funciona bien. El código queda en `App.jsx` (`leerSeccion`) para retomarlo.
+- **Botones A− / A+**: auditados y funcionando (mueven el tamaño base entre 15 y 18 px).
 - Borrar el proyecto Vercel `ensayo-match` (en pausa).
 - Instalar Playwright en `harness-rapido` si se quiere usar ese chequeo.
-- Pulir la lectura en voz alta.
 - README con capturas.
+
+## 6. Antes de presentar: limpiar el demo
+
+Mis pruebas dejaron postulaciones, reseñas y certificados de ejemplo. Para que el jurado vea el flujo desde cero, corre `supabase/limpiar-demo.sql` en el SQL Editor justo antes de presentar. Deja intactos los 100 registros y el historial de equidad.
